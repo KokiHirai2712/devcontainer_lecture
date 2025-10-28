@@ -7,7 +7,11 @@ authors = [
     { name = "Koki Yamada", email = "k-yamada@go.tuat.ac.jp" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.10.7",
+    "opencv-python>=4.12.0.88",
+    "scipy>=1.16.2",
+]
 
 [project.scripts]
 devcontainer-lecture = "devcontainer_lecture:main"

@@ -1,0 +1,55 @@
+{
+    "name": "Lecture of Dev Container: Volume Mount Example",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": "."
+    },
+    "runArgs": [
+        "--shm-size",
+        "8g"
+    ],
+    "containerEnv": {
+        "TZ": "Asia/Tokyo",
+        "UV_LINK_MODE": "copy",
+        "UV_CACHE_DIR": "${containerWorkspaceFolder}/.cache/uv"
+    },
+    "mounts": [
+        {
+            "target": "${containerWorkspaceFolder}/.venv",
+            "type": "volume"
+        },
+        {
+            "source": "${localWorkspaceFolderBasename}_uv_cache",
+            "target": "${containerWorkspaceFolder}/.cache",
+            "type": "volume"
+        }
+    ],
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": "true",
+            "username": "vscode",
+            "userUid": "1000",
+            "userGid": "1000",
+            "upgradePackages": "true"
+        },
+        "ghcr.io/devcontainers/features/git:1": {
+            "version": "latest",
+            "ppa": "false"
+        },
+        "ghcr.io/devcontainers/features/github-cli:1": {
+            "version": "latest",
+            "ppa": "false"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "mhutchie.git-graph",
+                "yzhang.markdown-all-in-one"
+            ]
+        }
+    },
+    "remoteUser": "vscode",
+    "postCreateCommand": "sudo chown -R vscode:vscode ${containerWorkspaceFolder}/.cache ${containerWorkspaceFolder}/.venv && uv sync"
+}
